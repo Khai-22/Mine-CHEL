@@ -20,7 +20,7 @@
 
     box-sizing:border-box;
 
-    font-family:'Georgia', serif;
+    font-family: 'Poppins', sans-serif;
 
 }
 
@@ -36,19 +36,15 @@ body{
 
     overflow:hidden;
 
-    /* Put your photo in the same folder and name it couple.jpg */
-
     background:
 
-        linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
 
-        url('couple.jpg');
+    url('photo.jpg');
 
     background-size:cover;
 
     background-position:center;
-
-    background-repeat:no-repeat;
 
 }
 
@@ -66,19 +62,17 @@ body{
 
     opacity:.8;
 
-    z-index:1;
-
 }
 
 @keyframes float{
 
-    0%{
+    from{
 
         transform:translateY(100vh) scale(0);
 
     }
 
-    100%{
+    to{
 
         transform:translateY(-120vh) scale(1.5);
 
@@ -86,195 +80,105 @@ body{
 
 }
 
-/* Envelope */
+/* Glass Card */
 
-.envelope-wrapper{
+.card{
 
-    position:relative;
+    width:380px;
 
-    width:340px;
-
-    height:230px;
-
-    cursor:pointer;
-
-    z-index:10;
-
-}
-
-.envelope{
-
-    position:relative;
-
-    width:100%;
-
-    height:100%;
-
-    background:#FFE082;
-
-    border-radius:0 0 15px 15px;
-
-    box-shadow:0 15px 35px rgba(0,0,0,.35);
-
-}
-
-/* Front of envelope */
-
-.envelope::before{
-
-    content:"";
-
-    position:absolute;
-
-    bottom:0;
-
-    width:0;
-
-    height:0;
-
-    border-left:170px solid transparent;
-
-    border-right:170px solid transparent;
-
-    border-bottom:120px solid #FFD54F;
-
-    z-index:4;
-
-}
-
-/* Flap */
-
-.flap{
-
-    position:absolute;
-
-    top:0;
-
-    width:0;
-
-    height:0;
-
-    border-left:170px solid transparent;
-
-    border-right:170px solid transparent;
-
-    border-top:120px solid #FBC02D;
-
-    transform-origin:top;
-
-    transition:1.4s ease;
-
-    z-index:5;
-
-}
-
-/* Letter */
-
-.letter{
-
-    position:absolute;
-
-    left:20px;
-
-    top:15px;
-
-    width:300px;
-
-    min-height:390px;
-
-    background:rgba(255,255,255,.96);
-
-    border-radius:20px;
-
-    padding:30px;
+    padding:40px;
 
     text-align:center;
 
-    box-shadow:0 15px 30px rgba(0,0,0,.25);
+    background:rgba(255,255,255,0.15);
 
-    transform:translateY(90px);
+    backdrop-filter:blur(12px);
 
-    opacity:0;
+    border:1px solid rgba(255,255,255,0.2);
 
-    transition:all 2s ease;
+    border-radius:30px;
 
-    z-index:2;
-
-}
-
-.open .flap{
-
-    transform:rotateX(180deg);
-
-    z-index:0; /* moves behind */
-
-}
-
-.open .letter{
-
-    transform:translateY(-210px);
-
-    opacity:1;
-
-    z-index:10;
-
-}
-
-.click{
-
-    position:absolute;
-
-    bottom:-55px;
-
-    width:100%;
-
-    text-align:center;
+    box-shadow:0 8px 32px rgba(0,0,0,.3);
 
     color:white;
 
-    font-size:20px;
-
-    text-shadow:0 0 10px black;
-
-    animation:pulse 1.5s infinite;
+    animation:appear 1.5s ease;
 
 }
 
-@keyframes pulse{
+@keyframes appear{
 
-    50%{
+    from{
 
-        transform:scale(1.08);
+        opacity:0;
+
+        transform:scale(.5);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
 
     }
 
 }
 
-/* Message animation */
+button{
+
+    margin-top:25px;
+
+    padding:14px 35px;
+
+    border:none;
+
+    border-radius:50px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    background:#FFD700;
+
+    color:#333;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:scale(1.08);
+
+}
 
 .message{
 
     opacity:0;
 
-    transform:translateY(20px);
+    transform:translateY(30px);
 
 }
 
 .show .message{
 
-    animation:showText 1.5s forwards;
+    animation:fadeUp 1.5s forwards;
 
 }
 
-.show .message:nth-child(2){animation-delay:.8s;}
+.show .message:nth-child(1){animation-delay:.5s;}
 
-.show .message:nth-child(3){animation-delay:1.6s;}
+.show .message:nth-child(2){animation-delay:1.5s;}
 
-.show .message:nth-child(4){animation-delay:2.4s;}
+.show .message:nth-child(3){animation-delay:2.5s;}
 
-.show .message:nth-child(5){animation-delay:3.2s;}
+.show .message:nth-child(4){animation-delay:3.5s;}
 
-@keyframes showText{
+.show .message:nth-child(5){animation-delay:4.5s;}
+
+@keyframes fadeUp{
 
     to{
 
@@ -288,33 +192,27 @@ body{
 
 h1{
 
-    color:#C49000;
+    color:#FFD700;
 
-    margin-bottom:15px;
+    margin-bottom:20px;
 
 }
 
-.special{
+.number{
 
-    font-size:55px;
-
-    color:#E6A700;
-
-    margin:15px 0;
+    font-size:60px;
 
     font-weight:bold;
+
+    color:#fff;
 
 }
 
 p{
 
-    color:#555;
-
     font-size:20px;
 
     margin:15px 0;
-
-    line-height:1.5;
 
 }
 
@@ -322,7 +220,11 @@ p{
 
     font-size:45px;
 
-    margin-top:20px;
+}
+
+.hidden{
+
+    display:none;
 
 }
 
@@ -332,49 +234,51 @@ p{
 
 <body>
 
-<div class="envelope-wrapper" id="envelope">
+<div class="card">
 
-    <div class="envelope">
+    <div id="start">
 
-        <div class="flap"></div>
+        <h1>💛 For Mi Amor Chel 💛</h1>
 
-        <div class="letter" id="letter">
+        <p>A special message just for you...</p>
 
-            <h1 class="message">💛 Happy Anniversary 💛</h1>
+        <button onclick="openCard()">
 
-            <div class="message special">
+            Open My Heart ❤️
 
-                5 + 6 ✨
-
-            </div>
-
-            <p class="message">
-
-                Mi Amor Chel ❤️
-
-            </p>
-
-            <p class="message">
-
-                Every moment with you is my favorite memory,
-
-                and every day with you is a beautiful blessing.
-
-            </p>
-
-            <div class="message roses">
-
-                🌹 &nbsp; 🌹
-
-            </div>
-
-        </div>
+        </button>
 
     </div>
 
-    <div class="click">
+    <div id="content" class="hidden">
 
-        💌 Click the envelope to open 💌
+        <h1 class="message">Happy Anniversary 💛</h1>
+
+        <div class="message number">
+
+            5 + 6 ✨
+
+        </div>
+
+        <p class="message">
+
+            Mi Amor Chel ❤️
+
+        </p>
+
+        <p class="message">
+
+            Every moment with you is my favorite memory.
+
+            Thank you for making my life beautiful.
+
+        </p>
+
+        <div class="message roses">
+
+            🌹 🌹
+
+        </div>
 
     </div>
 
@@ -382,47 +286,45 @@ p{
 
 <script>
 
-const envelope = document.getElementById("envelope");
+function openCard(){
 
-const letter = document.getElementById("letter");
+    document.getElementById("start").style.display="none";
 
-envelope.addEventListener("click", () => {
+    let content=document.getElementById("content");
 
-    envelope.classList.add("open");
+    content.classList.remove("hidden");
 
-    setTimeout(() => {
-
-        letter.classList.add("show");
-
-    }, 1500);
-
-}, {once:true});
-
-function createHeart(){
-
-    const heart = document.createElement("div");
-
-    heart.className = "heart";
-
-    heart.innerHTML = "💛";
-
-    heart.style.left = Math.random() * 100 + "vw";
-
-    heart.style.fontSize = (15 + Math.random()*25) + "px";
-
-    heart.style.animationDuration = (5 + Math.random()*5) + "s";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => {
-
-        heart.remove();
-
-    }, 8000);
+    content.classList.add("show");
 
 }
 
-setInterval(createHeart, 300);
+// Floating hearts
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.className="heart";
+
+    heart.innerHTML="💛";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(15+Math.random()*30)+"px";
+
+    heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },8000);
+
+}
+
+setInterval(createHeart,300);
 
 </script>
 
